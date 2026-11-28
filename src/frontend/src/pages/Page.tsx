@@ -218,16 +218,10 @@ export default function Page({ backendStatus }: { backendStatus: boolean }) {
                     )}
 
                     <main className="flex min-h-0 min-w-0 flex-1 flex-col">
-                        <RequireSetup>
-                            <Routes>
-                                <Route path="/*" element={<Content />}></Route>
-                                <Route path="/-/settings" element={<RequireAuth><AccountPage></AccountPage></RequireAuth>}></Route>
-                                <Route path="/-/edit" element={<RequireAuth><EditorPage setStatus={setStatus}></EditorPage></RequireAuth>}></Route>
-                                <Route path="/-/index" element={<IndexPage></IndexPage>}></Route>
-                                <Route path="/-/auth/*" element={<AuthPage></AuthPage>}></Route>
-                            </Routes>
-                        </RequireSetup>
-
+                        <Routes>
+                        <Route path="/-/edit" element={<EditorPage setStatus={setStatus}></EditorPage>}></Route>
+                        </Routes>
+                 
                     </main>
                 </SidebarInset>
             </div>

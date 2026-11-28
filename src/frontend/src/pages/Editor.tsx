@@ -127,7 +127,7 @@ export default function EditorPage({ setStatus }: {
     }
 
     return (
-        <div className="flex flex-col h-full border shadow-sm overflow-hidden bg-background">
+        <div className="flex flex-col h-full border shadow-sm overflow-auto bg-background">
             <div className="flex flex-col sm:flex-row items-center justify-between p-2 gap-2 border-b bg-muted/40">
                 <div className="flex items-center gap-2 sm:w-auto flex-1">
                     <FileCode2 className="hidden sm:block w-4 h-4 text-muted-foreground ml-1" />

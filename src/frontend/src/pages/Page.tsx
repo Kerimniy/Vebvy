@@ -22,11 +22,11 @@ import { RequireAuth, RequireSetup, useAuth, type UserStruct } from "@/component
 import { Routes, Route } from "react-router-dom";
 import Content from "./Content";
 import AccountPage from "./AccountPage";
-import EditorPage from "@/pages/Editor"
+const EditorPage = lazy(() => import("@/pages/Editor"))
 import IndexPage from "./IndexPage";
 import AuthPage from "./AuthPage";
 import { authService } from "@/lib/user";
-import { useState } from "react";
+import { lazy, useState } from "react";
 import { useToc } from "@/lib/toc-store";
 
 

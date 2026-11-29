@@ -8,7 +8,7 @@ export interface UserStruct { email: string; createdAt: string }
 
 type AuthState = {
   user: UserStruct | null
-  adminExists: boolean   
+  adminExists: boolean
   loading: boolean
 }
 type AuthContextValue = AuthState & { updateUser: () => Promise<void> }
@@ -17,8 +17,8 @@ async function fetchMe(signal?: AbortSignal): Promise<Pick<AuthState, "user" | "
   const r = await fetch(`${BACKEND_BASE_URL}/auth/me`, { credentials: "include", signal })
   if (r.ok && r.headers.get("content-type")?.includes("application/json"))
     return { user: await r.json(), adminExists: true }
-  if (r.ok) return { user: null, adminExists: false }   
-  return { user: null, adminExists: true }              
+  if (r.ok) return { user: null, adminExists: false }
+  return { user: null, adminExists: true }
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)
@@ -49,20 +49,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 }
 
 export function RequireSetup({ children }: { children: ReactNode }) {
-    const { adminExists, loading } = useAuth()
-    const location = useLocation()
+  const { adminExists, loading } = useAuth()
+  const location = useLocation()
 
-    if (loading) return <Spinner />
-    if (!adminExists && !location.pathname.startsWith("/-/auth")) {
-        return <Navigate to="/-/auth/sign-up" replace />
-    }
-    return <>{children}</>
+  if (!loading && !adminExists && !location.pathname.startsWith("/-/auth")) {
+    return <Navigate to="/-/auth/sign-up" replace />
+  }
+  return <>{children}</>
 }
 
 export function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading, adminExists } = useAuth()
   if (loading) return <Spinner />
-  if (!adminExists) return <Navigate to="/-/auth/sign-up" replace />   
+  if (!adminExists) return <Navigate to="/-/auth/sign-up" replace />
   if (!user) return <Navigate to="/-/auth/sign-in" replace />
   return <>{children}</>
 }

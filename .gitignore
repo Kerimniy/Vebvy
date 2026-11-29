@@ -2,3 +2,4 @@ src/core/.env
 src/core/.TG_CHAT_ID
 src/core/.SECRET_KEY
 src/core/.main.db
+src/frontend/src/config.ts

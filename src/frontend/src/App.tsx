@@ -20,7 +20,7 @@ export default function App() {
     let pathElements = location.pathname.split("/")
 
     if (pathElements.length > 1 && pathElements[pathElements.length - 1] != "") {
-      document.title = `${pathElements[pathElements.length - 1]} — ${PAGE_TITLE}`
+      document.title = `${decodeURIComponent(pathElements[pathElements.length - 1])} — ${PAGE_TITLE}`
     } else {
       document.title = `Home — ${PAGE_TITLE}`
 

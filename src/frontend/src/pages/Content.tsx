@@ -16,7 +16,6 @@ const NOT_FOUND = `
 function pageFetchUrl(pathname: string): string {
     const name = trimSlashes(pathname)
     if (name.startsWith("-/docs/")) {
-        // public/ отдаётся с корня сайта — префикса /public в сборке нет
         return `/pages/${encodeURIComponent(name.slice("-/docs/".length))}.md`
     }
     const encoded = (name || "index").split("/").map(encodeURIComponent).join("/")
@@ -36,7 +35,7 @@ export default function Content() {
         const cached = getPageCache(location.pathname)
         setContent(cached ?? "")
         setLoading(cached === null)
-        tocStore.set({ items: [], activeId: "" }) // не показываем TOC прошлой страницы
+        tocStore.set({ items: [], activeId: "" }) 
 
             ; (async () => {
                 try {
@@ -95,7 +94,6 @@ export default function Content() {
         onScroll()
         container.addEventListener("scroll", onScroll, { passive: true })
 
-        // позиции плывут после загрузки картинок/шрифтов — перемеряем
         const images = Array.from(container.querySelectorAll("img"))
         for (const img of images) {
             if (!img.complete) img.addEventListener("load", measure, { once: true })
@@ -103,7 +101,6 @@ export default function Content() {
         document.fonts?.ready.then(() => { measure(); onScroll() }).catch(() => { })
         window.addEventListener("resize", measure)
 
-        // один делегированный листнер вместо N неснимаемых
         const onClick = (e: MouseEvent) => {
             const img = (e.target as HTMLElement).closest("img")
             if (img) { setImageSrc(img.src); setIsOpenImage(true) }

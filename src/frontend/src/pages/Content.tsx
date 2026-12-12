@@ -18,7 +18,7 @@ function pageFetchUrl(pathname: string): string {
     if (name.startsWith("-/docs/")) {
         return `/pages/${encodeURIComponent(name.slice("-/docs/".length))}.md`
     }
-    const encoded = (name || "index").split("/").map(encodeURIComponent).join("/")
+    const encoded = (name || "index")
     return `${REPO_BASE_URL}/${encoded}`
 }
 

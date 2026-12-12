@@ -6,6 +6,7 @@ import { Link, useLocation } from "react-router-dom"
 
 import { ChevronRight, Folder, Newspaper } from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { tocStore } from "@/lib/toc-store";
 
 
 interface TreeNode {
@@ -63,6 +64,8 @@ export default function IndexPage() {
 
 
     useEffect(() => {
+        tocStore.set({ items: [], activeId: "" }) 
+
         const ctrl = new AbortController()
         setLoading(true)
             ; (async () => {
